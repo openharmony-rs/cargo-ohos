@@ -4,6 +4,7 @@ mod certificate_error;
 mod download;
 mod emulator;
 mod prebuilt;
+mod rustup;
 mod sdk;
 mod target;
 mod toolchain;
@@ -336,6 +337,7 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
     let mut options = Options::try_from(options)?;
     options.manifest_path = manifest_path(&rest);
     let mut build_env = options.derive_build_env()?;
+    rustup::ensure_target(&build_env.target.rust_triple)?;
 
     let runner_var = format!(
         "CARGO_TARGET_{}_RUNNER",

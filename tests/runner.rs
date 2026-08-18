@@ -24,10 +24,12 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
+        let tools = FakeTools::new();
+        tools.rustup(true);
         Self {
             sdk: FakeSdk::complete(),
             prebuilt: FakePrebuilt::complete(),
-            tools: FakeTools::new(),
+            tools,
             target_dir: TempDir::new("target-dir"),
         }
     }
@@ -56,6 +58,36 @@ impl Fixture {
             .env("CARGO_TARGET_DIR", self.target_dir.path())
             .isolated_path(self.tools.dir())
     }
+}
+
+#[test]
+fn build_installs_the_resolved_target_only_if_missing() {
+    let fixture = Fixture::new();
+    let cargo = fixture.tools.cargo(0);
+    let marker = fixture.tools.dir().join("rustup.added");
+    fixture.cargo_ohos(&["build"]).run().success();
+    assert!(!marker.exists());
+    fixture.tools.rustup(false);
+    fixture.cargo_ohos(&["build"]).run().success();
+    assert_eq!(
+        std::fs::read_to_string(marker).unwrap().trim(),
+        "aarch64-unknown-linux-ohos"
+    );
+    assert_eq!(cargo.invocations().len(), 2);
+}
+
+#[test]
+fn env_and_help_do_not_require_rustup() {
+    let fixture = Fixture::new();
+    let cargo = fixture.tools.cargo(0);
+    std::fs::remove_file(fixture.tools.dir().join("rustup")).unwrap();
+    fixture.cargo_ohos(&["env"]).run().success();
+    fixture.cargo_ohos(&["build", "--help"]).run().success();
+    fixture
+        .cargo_ohos(&["build"])
+        .run()
+        .fails_with(&["rustup", "aarch64-unknown-linux-ohos"]);
+    assert_eq!(cargo.invocations().len(), 1);
 }
 
 #[test]

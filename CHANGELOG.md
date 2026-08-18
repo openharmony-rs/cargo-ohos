@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
+- After resolving the OpenHarmony rustc target, install it with
+  `rustup target add` when it is not already present. If rustup is missing,
+  print a clear error instead of letting cargo fail later.
 
 ## 0.3.7
 
