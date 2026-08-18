@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
+- Autodetect the OpenHarmony / DevEco SDK on Windows when `--sdk` and the
+  usual environment variables are unset, using the standard DevEco Studio
+  install locations.
 
 ## 0.3.7
 
