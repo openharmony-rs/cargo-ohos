@@ -107,7 +107,7 @@ fn request(url: &str) -> Result<ureq::http::Response<ureq::Body>, String> {
 
 /// The agent for all requests. Unlike ureq's default, which only trusts the Mozilla roots it
 /// bundles, it verifies certificates like the operating system does, so that a TLS-intercepting
-/// proxy whose CA the system trusts works.
+/// proxy whose CA the system trusts works. Its aws-lc-rs provider prefers post-quantum key exchange.
 fn agent() -> &'static ureq::Agent {
     static AGENT: OnceLock<ureq::Agent> = OnceLock::new();
     AGENT.get_or_init(|| {
@@ -115,6 +115,9 @@ fn agent() -> &'static ureq::Agent {
             .tls_config(
                 ureq::tls::TlsConfig::builder()
                     .root_certs(ureq::tls::RootCerts::PlatformVerifier)
+                    .unversioned_rustls_crypto_provider(std::sync::Arc::new(
+                        rustls::crypto::aws_lc_rs::default_provider(),
+                    ))
                     .build(),
             )
             .build()
