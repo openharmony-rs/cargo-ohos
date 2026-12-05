@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
+
 ## 0.3.7
 
 - Downloads trust the operating system's root certificates instead of only the bundled Mozilla roots, so they work behind TLS-intercepting proxies whose CA the system trusts.

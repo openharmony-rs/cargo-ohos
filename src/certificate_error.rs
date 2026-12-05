@@ -88,7 +88,7 @@ fn presented_chain(
         Some(proxy) => tunnel(proxy, host, port)?,
         None => connect(host, port)?,
     };
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let recorder = Arc::new(Recorder {
         chain: Mutex::new(None),
         schemes: provider
@@ -292,7 +292,7 @@ lPvTVMikEPCNIpXy3KTQT5Qvb4Qn1WIUkJLDOMWpf/xT4qc3bo8czn0h
         let port = listener.local_addr().unwrap().port();
         let key = PrivateKeyDer::from_pem_slice(KEY.as_bytes()).unwrap();
         let config = rustls::ServerConfig::builder_with_provider(Arc::new(
-            rustls::crypto::ring::default_provider(),
+            rustls::crypto::aws_lc_rs::default_provider(),
         ))
         .with_safe_default_protocol_versions()
         .unwrap()
