@@ -19,6 +19,12 @@ export OHOS_SDK_NATIVE=/path/to/ohos-sdk/native
 cargo ohos build -t aarch64 --release
 ```
 
+Before invoking Cargo, `cargo ohos` runs `rustup target add <triple>` if the
+target is available but not installed. A standalone toolchain without rustup
+needs to provide the standard library for that target. Targets that rustup
+does not publish, such as `loongarch64-unknown-linux-ohos`, are skipped.
+`cargo ohos env` does not install targets.
+
 The SDK can also be discovered from `DEVECO_SDK_HOME` or the standard DevEco Studio installation location
 (currently only macOS)
 
