@@ -5,7 +5,7 @@ version = "0.3.7"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/openharmony-rs/cargo-ohos"
-rust-version = "1.88"
+rust-version = "1.89"
 readme = "README.md"
 # The integration tests need an OpenHarmony SDK, a device or the fixture projects, which are
 # cargo packages of their own. None of it is usable from the published crate, so the whole
