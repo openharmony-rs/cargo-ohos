@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
+- Bump MSRV to 1.89
 
 ## 0.3.7
 
