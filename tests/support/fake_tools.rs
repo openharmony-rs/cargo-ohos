@@ -47,6 +47,26 @@ impl FakeTools {
         self.dir.path()
     }
 
+    /// The runner fixtures use aarch64 and never call the host toolchain.
+    pub fn rustup(&self, installed: bool) {
+        use std::os::unix::fs::PermissionsExt;
+        let path = self.dir().join("rustup");
+        let target = "aarch64-unknown-linux-ohos";
+        let existing = if installed { target } else { "" };
+        let script = format!(
+            r#"#!/bin/sh
+case "$*" in
+    "target list --installed") echo "{existing}" ;;
+    "target list") echo "{target}" ;;
+    "target add {target}") echo "$3" > "$0.added" ;;
+    *) exit 1 ;;
+esac
+"#
+        );
+        std::fs::write(&path, script).unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+    }
+
     /// A `cargo` which records its arguments and environment and exits with `exit_code`.
     pub fn cargo(&self, exit_code: i32) -> Recorder {
         self.recorder("cargo", exit_code, None)
