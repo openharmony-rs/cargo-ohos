@@ -2,10 +2,15 @@
 
 ## Unreleased
 
-- Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
 - Autodetect the OpenHarmony / DevEco SDK on Windows when `--sdk` and the
   usual environment variables are unset, using the standard DevEco Studio
   install locations.
+
+## 0.3.8
+
+- Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
+- Bump MSRV to 1.89
+- Fix downloads on Linux accepting certificates from compromised emSign intermediates (RUSTSEC-2026-0382). macOS and Windows were not affected, as the operating system verifies certificates there.
 
 ## 0.3.7
 
