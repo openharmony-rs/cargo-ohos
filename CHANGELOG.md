@@ -2,10 +2,15 @@
 
 ## Unreleased
 
-- Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
 - After resolving the OpenHarmony rustc target, install it with
   `rustup target add` when it is not already present. If rustup is missing,
   print a clear error instead of letting cargo fail later.
+
+## 0.3.8
+
+- Downloads prefer post-quantum key exchange (X25519MLKEM768), using the aws-lc-rs TLS provider instead of ring.
+- Bump MSRV to 1.89
+- Fix downloads on Linux accepting certificates from compromised emSign intermediates (RUSTSEC-2026-0382). macOS and Windows were not affected, as the operating system verifies certificates there.
 
 ## 0.3.7
 

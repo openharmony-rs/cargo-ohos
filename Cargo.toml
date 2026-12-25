@@ -1,11 +1,11 @@
 [package]
 name = "cargo-ohos"
 description = "Cargo subcommand to cross-compile Rust for OpenHarmony"
-version = "0.3.7"
+version = "0.3.8"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/openharmony-rs/cargo-ohos"
-rust-version = "1.88"
+rust-version = "1.89"
 readme = "README.md"
 # The integration tests need an OpenHarmony SDK, a device or the fixture projects, which are
 # cargo packages of their own. None of it is usable from the published crate, so the whole
@@ -25,7 +25,6 @@ base64 = { version = "0.23", default-features = false, features = ["std"] }
 clap = { version = "4", features = ["derive"] }
 dunce = "1"
 flate2 = "1"
-fs4 = { version = "1", features = ["sync"] }
 indicatif = { version = "0.18.6", default-features = false }
 rustls = { version = "0.23.48", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }

@@ -2,14 +2,13 @@
 //! GitHub releases.
 
 use std::ffi::OsString;
-use std::fs::File;
+use std::fs::{File, TryLockError};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Component, Path, PathBuf};
 use std::sync::OnceLock;
 use std::time::Duration;
 
 use flate2::read::GzDecoder;
-use fs4::FileExt;
 use indicatif::{ProgressBar, ProgressStyle};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
@@ -142,17 +141,18 @@ fn build_request(url: &str) -> ureq::RequestBuilder<ureq::typestate::WithoutBody
 /// Open `path` and lock it exclusively; the lock is held until the file is dropped.
 pub fn lock(path: &Path) -> Result<File, String> {
     let file = open_lock_file(path)?;
-    FileExt::lock(&file).map_err(|e| format!("could not lock {}: {e}", path.display()))?;
+    file.lock()
+        .map_err(|e| format!("could not lock {}: {e}", path.display()))?;
     Ok(file)
 }
 
 /// Like [`lock`], but `None` instead of waiting while someone else holds the lock.
 pub fn try_lock(path: &Path) -> Result<Option<File>, String> {
     let file = open_lock_file(path)?;
-    match FileExt::try_lock(&file) {
+    match file.try_lock() {
         Ok(()) => Ok(Some(file)),
-        Err(fs4::TryLockError::WouldBlock) => Ok(None),
-        Err(fs4::TryLockError::Error(e)) => Err(format!("could not lock {}: {e}", path.display())),
+        Err(TryLockError::WouldBlock) => Ok(None),
+        Err(TryLockError::Error(e)) => Err(format!("could not lock {}: {e}", path.display())),
     }
 }
 
